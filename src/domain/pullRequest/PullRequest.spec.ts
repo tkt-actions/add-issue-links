@@ -1,12 +1,12 @@
-import { PullRequest } from './PullRequest';
-import { PullRequestBody } from './pullRequestBody/PullRequestBody';
-import { Position } from '../position/Position';
-import { IssueLink } from './pullRequestBody/issueLinkSection/issueLink/IssueLinkText';
-import { Resolve } from '../resolve/Resolve';
-import { IssueLinkSection } from './pullRequestBody/issueLinkSection/IssueLinkSection';
-import { Repository } from '../repository/Repository';
-import { ResolveWord } from './pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
-import { Header } from './pullRequestBody/issueLinkSection/header/Header';
+import { PullRequest } from './PullRequest.js';
+import { PullRequestBody } from './pullRequestBody/PullRequestBody.js';
+import { Position } from '../position/Position.js';
+import { IssueLink } from './pullRequestBody/issueLinkSection/issueLink/IssueLinkText.js';
+import { Resolve } from '../resolve/Resolve.js';
+import { IssueLinkSection } from './pullRequestBody/issueLinkSection/IssueLinkSection.js';
+import { Repository } from '../repository/Repository.js';
+import { ResolveWord } from './pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
+import { Header } from './pullRequestBody/issueLinkSection/header/Header.js';
 
 describe('PullRequest', () => {
   describe('bottom', () => {

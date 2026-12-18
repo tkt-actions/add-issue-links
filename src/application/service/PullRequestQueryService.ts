@@ -1,6 +1,6 @@
-import { Context } from '@actions/github/lib/context';
-import { PullRequestRepository } from '../repository/PullRequestRepository';
-import { PullRequest } from './../../domain/pullRequest/PullRequest';
+import type { Context } from '../../infrastructure/github/Context.js';
+import { PullRequestRepository } from '../repository/PullRequestRepository.js';
+import { PullRequest } from './../../domain/pullRequest/PullRequest.js';
 import * as core from '@actions/core';
 
 export class PullRequestQueryService {

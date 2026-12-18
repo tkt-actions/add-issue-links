@@ -1,18 +1,18 @@
 import * as core from '@actions/core';
 import { getOctokit, context } from '@actions/github';
-import { BranchIssueNumNotFound } from './domain/error/BranchIssueNumNotFound';
-import { PullRequestDataStore } from './infrastructure/datastore/PullRequestDataStore';
-import { PullRequestRecordService } from './application/service/PullRequestRecordService';
-import { BranchQueryService } from './application/service/BranchQueryService';
-import { Position } from './domain/position/Position';
-import { Resolve } from './domain/resolve/Resolve';
-import { Repository } from './domain/repository/Repository';
-import { PullRequestRecordCoordinator } from './application/coordinator/PullRequestRecordCoordinator';
-import { PullRequestQueryService } from './application/service/PullRequestQueryService';
-import { LinkStyle } from './domain/linkStyle/LinkStyle';
-import { ResolveWord } from './domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
-import { Header } from './domain/pullRequest/pullRequestBody/issueLinkSection/header/Header';
-import { AssignIssueToPullRequestCreator } from './domain/assign/AssignIssueToPullRequestCreator';
+import { BranchIssueNumNotFound } from './domain/error/BranchIssueNumNotFound.js';
+import { PullRequestDataStore } from './infrastructure/datastore/PullRequestDataStore.js';
+import { PullRequestRecordService } from './application/service/PullRequestRecordService.js';
+import { BranchQueryService } from './application/service/BranchQueryService.js';
+import { Position } from './domain/position/Position.js';
+import { Resolve } from './domain/resolve/Resolve.js';
+import { Repository } from './domain/repository/Repository.js';
+import { PullRequestRecordCoordinator } from './application/coordinator/PullRequestRecordCoordinator.js';
+import { PullRequestQueryService } from './application/service/PullRequestQueryService.js';
+import { LinkStyle } from './domain/linkStyle/LinkStyle.js';
+import { ResolveWord } from './domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
+import { Header } from './domain/pullRequest/pullRequestBody/issueLinkSection/header/Header.js';
+import { AssignIssueToPullRequestCreator } from './domain/assign/AssignIssueToPullRequestCreator.js';
 
 async function run(): Promise<void> {
   try {

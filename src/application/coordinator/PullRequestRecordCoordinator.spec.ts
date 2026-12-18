@@ -1,25 +1,27 @@
-import { PullRequestRecordCoordinator } from './PullRequestRecordCoordinator';
-import { PullRequestRecordService } from '../service/PullRequestRecordService';
-import { PullRequestQueryService } from '../service/PullRequestQueryService';
-import { Context } from '@actions/github/lib/context';
-import { PullRequest } from '../../domain/pullRequest/PullRequest';
-import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody';
-import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header';
-import { Resolve } from '../../domain/resolve/Resolve';
-import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
-import { Position } from '../../domain/position/Position';
-import { LinkStyle } from '../../domain/linkStyle/LinkStyle';
-import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator';
-import { PullRequestRepository } from '../repository/PullRequestRepository';
-import { Repository } from '../../domain/repository/Repository';
+import { jest } from '@jest/globals';
+import { PullRequestRecordCoordinator } from './PullRequestRecordCoordinator.js';
+import { PullRequestRecordService } from '../service/PullRequestRecordService.js';
+import { PullRequestQueryService } from '../service/PullRequestQueryService.js';
+import type { Context } from '../../infrastructure/github/Context.js';
+import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
+import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody.js';
+import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header.js';
+import { Resolve } from '../../domain/resolve/Resolve.js';
+import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
+import { Position } from '../../domain/position/Position.js';
+import { LinkStyle } from '../../domain/linkStyle/LinkStyle.js';
+import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator.js';
+import { PullRequestRepository } from '../repository/PullRequestRepository.js';
+import { Repository } from '../../domain/repository/Repository.js';
 
 describe('PullRequestRecordCoordinator', () => {
   const mockRepository: PullRequestRepository = {
-    update: jest.fn(),
-    get: jest.fn(),
-    createComment: jest.fn(),
-    assignIssueToUser: jest.fn(),
-    createPlainTextComment: jest.fn(),
+    update: jest.fn<PullRequestRepository['update']>(),
+    get: jest.fn<PullRequestRepository['get']>(),
+    createComment: jest.fn<PullRequestRepository['createComment']>(),
+    assignIssueToUser: jest.fn<PullRequestRepository['assignIssueToUser']>(),
+    createPlainTextComment:
+      jest.fn<PullRequestRepository['createPlainTextComment']>(),
   };
 
   const mockRecordService = new PullRequestRecordService(mockRepository);
@@ -59,7 +61,7 @@ describe('PullRequestRecordCoordinator', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    (mockQueryService.findOne as jest.Mock).mockResolvedValue(pullRequest);
+    jest.mocked(mockQueryService.findOne).mockResolvedValue(pullRequest);
   });
 
   describe('addIssueLink', () => {

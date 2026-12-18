@@ -1,11 +1,11 @@
-import { PullRequestBody } from './PullRequestBody';
-import { Position } from '../../position/Position';
-import { Resolve } from '../../resolve/Resolve';
-import { Repository } from '../../../domain/repository/Repository';
-import { IssueLinkSection } from './issueLinkSection/IssueLinkSection';
-import { IssueLink } from './issueLinkSection/issueLink/IssueLinkText';
-import { ResolveWord } from './issueLinkSection/resolveWord/ResolveWord';
-import { Header } from './issueLinkSection/header/Header';
+import { PullRequestBody } from './PullRequestBody.js';
+import { Position } from '../../position/Position.js';
+import { Resolve } from '../../resolve/Resolve.js';
+import { Repository } from '../../../domain/repository/Repository.js';
+import { IssueLinkSection } from './issueLinkSection/IssueLinkSection.js';
+import { IssueLink } from './issueLinkSection/issueLink/IssueLinkText.js';
+import { ResolveWord } from './issueLinkSection/resolveWord/ResolveWord.js';
+import { Header } from './issueLinkSection/header/Header.js';
 
 // interface IPullRequestBody {
 //   value: string;

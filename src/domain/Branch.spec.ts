@@ -1,5 +1,5 @@
-import { Branch } from './Branch';
-import { BranchIssueNumNotFound } from './error/BranchIssueNumNotFound';
+import { Branch } from './Branch.js';
+import { BranchIssueNumNotFound } from './error/BranchIssueNumNotFound.js';
 
 describe('Branch', () => {
   describe('getIssueNumber', () => {

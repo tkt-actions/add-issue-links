@@ -1,8 +1,9 @@
-const tseslint = require('typescript-eslint');
-const eslintConfigPrettier = require('eslint-config-prettier');
-const globals = require('globals');
+import { defineConfig } from 'eslint/config';
+import tseslint from 'typescript-eslint';
+import eslintConfigPrettier from 'eslint-config-prettier';
+import globals from 'globals';
 
-module.exports = tseslint.config(
+export default defineConfig(
   {
     ignores: ['dist/**', 'lib/**', 'node_modules/**', 'entrypoint.js', 'index.js'],
   },
