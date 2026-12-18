@@ -41,6 +41,9 @@ jobs:
           commit-message: 'chore(release): version packages'
           pr-title: 'chore(release): version packages'
           github-token: ${{ secrets.RELEASE_PAT || secrets.GITHUB_TOKEN }}
+        # @changesets/changelog-github reads only the GITHUB_TOKEN env var while `changeset version` runs.
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT || secrets.GITHUB_TOKEN }}
 
       # Determine whether the version currently on disk (i.e. just merged by
       # the release PR) has already been tagged/released.

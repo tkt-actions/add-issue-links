@@ -87,7 +87,7 @@ jobs:
                 return 0 ;;
               .editorconfig|.prettierrc|.prettierignore|.gitmessages|.gitignore)
                 return 0 ;;
-              docker-compose.yml|eslint.config.js|jest.config.js|tsconfig.json)
+              docker-compose.yml|eslint.config.js|jest.config.js|tsconfig.json|tsconfig.spec.json)
                 return 0 ;;
               *)
                 return 1 ;;
