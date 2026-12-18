@@ -1,4 +1,4 @@
-import { PullRequestBody } from './pullRequestBody/PullRequestBody';
+import { PullRequestBody } from './pullRequestBody/PullRequestBody.js';
 
 export class PullRequest {
   title: string;

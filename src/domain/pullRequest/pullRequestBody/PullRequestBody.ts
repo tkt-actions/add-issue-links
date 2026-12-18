@@ -1,5 +1,5 @@
-import { Position } from './../../../domain/position/Position';
-import { IssueLinkSection } from './issueLinkSection/IssueLinkSection';
+import { Position } from './../../../domain/position/Position.js';
+import { IssueLinkSection } from './issueLinkSection/IssueLinkSection.js';
 
 export class PullRequestBody {
   constructor(private _value: string | null) {}

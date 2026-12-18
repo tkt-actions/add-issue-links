@@ -1,5 +1,5 @@
-import { Branch } from './../../domain/Branch';
-import { Context } from '@actions/github/lib/context';
+import { Branch } from './../../domain/Branch.js';
+import type { Context } from '../../infrastructure/github/Context.js';
 
 export class BranchQueryService {
   constructor(private readonly context: Context) {}

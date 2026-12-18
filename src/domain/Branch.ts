@@ -1,4 +1,4 @@
-import { BranchIssueNumNotFound } from './error/BranchIssueNumNotFound';
+import { BranchIssueNumNotFound } from './error/BranchIssueNumNotFound.js';
 import * as core from '@actions/core';
 
 export class Branch {

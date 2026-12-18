@@ -1,13 +1,13 @@
-import { PullRequestRepository } from '../repository/PullRequestRepository';
-import { Position } from './../../domain/position/Position';
-import { Resolve } from './../../domain/resolve/Resolve';
-import { IssueLinkSection } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection';
-import { IssueLink } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/issueLink/IssueLinkText';
-import { Repository } from './../../domain/repository/Repository';
-import { PullRequest } from './../../domain/pullRequest/PullRequest';
-import { ResolveWord } from 'src/domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
-import { Header } from 'src/domain/pullRequest/pullRequestBody/issueLinkSection/header/Header';
-import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator';
+import { PullRequestRepository } from '../repository/PullRequestRepository.js';
+import { Position } from './../../domain/position/Position.js';
+import { Resolve } from './../../domain/resolve/Resolve.js';
+import { IssueLinkSection } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection.js';
+import { IssueLink } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/issueLink/IssueLinkText.js';
+import { Repository } from './../../domain/repository/Repository.js';
+import { PullRequest } from './../../domain/pullRequest/PullRequest.js';
+import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
+import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header.js';
+import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator.js';
 import * as core from '@actions/core';
 
 /**
@@ -60,7 +60,7 @@ export class PullRequestRecordService {
     resolve: Resolve,
     resolveWord: ResolveWord,
     repository: Repository | undefined,
-  ) => {
+  ): ReturnType<PullRequestRepository['update']> => {
     pullRequest.body.addRelatedIssueSection(
       new IssueLinkSection(
         [new IssueLink(issueNumber, resolve, resolveWord, repository)],

@@ -1,14 +1,14 @@
-import { PullRequestRecordService } from '../service/PullRequestRecordService';
-import { PullRequestQueryService } from '../service/PullRequestQueryService';
-import { Context } from '@actions/github/lib/context';
-import { PullRequest } from './../../domain/pullRequest/PullRequest';
-import { Resolve } from './../../domain/resolve/Resolve';
-import { Repository } from './../../domain/repository/Repository';
-import { LinkStyle } from './../../domain/linkStyle/LinkStyle';
-import { Position } from 'src/domain/position/Position';
-import { ResolveWord } from 'src/domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
-import { Header } from 'src/domain/pullRequest/pullRequestBody/issueLinkSection/header/Header';
-import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator';
+import { PullRequestRecordService } from '../service/PullRequestRecordService.js';
+import { PullRequestQueryService } from '../service/PullRequestQueryService.js';
+import type { Context } from '../../infrastructure/github/Context.js';
+import { PullRequest } from './../../domain/pullRequest/PullRequest.js';
+import { Resolve } from './../../domain/resolve/Resolve.js';
+import { Repository } from './../../domain/repository/Repository.js';
+import { LinkStyle } from './../../domain/linkStyle/LinkStyle.js';
+import { Position } from '../../domain/position/Position.js';
+import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
+import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header.js';
+import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator.js';
 import * as core from '@actions/core';
 
 /**

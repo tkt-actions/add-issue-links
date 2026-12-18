@@ -1,4 +1,4 @@
-import { AssignIssueToPullRequestCreator } from './AssignIssueToPullRequestCreator';
+import { AssignIssueToPullRequestCreator } from './AssignIssueToPullRequestCreator.js';
 
 describe('AssignIssueToPullRequestCreator', () => {
   describe('true', () => {

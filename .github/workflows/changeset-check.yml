@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -87,7 +87,7 @@ jobs:
                 return 0 ;;
               .editorconfig|.prettierrc|.prettierignore|.gitmessages|.gitignore)
                 return 0 ;;
-              docker-compose.yml|eslint.config.js|jest.config.js|tsconfig.json)
+              docker-compose.yml|eslint.config.js|jest.config.js|tsconfig.json|tsconfig.spec.json)
                 return 0 ;;
               *)
                 return 1 ;;

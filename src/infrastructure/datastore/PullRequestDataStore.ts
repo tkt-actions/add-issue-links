@@ -1,8 +1,8 @@
 import { GitHub } from '@actions/github/lib/utils';
-import { PullRequest } from '../../domain/pullRequest/PullRequest';
-import { PullRequestRepository } from './../../application/repository/PullRequestRepository';
-import { PullRequestBody } from './../../domain/pullRequest/pullRequestBody/PullRequestBody';
-import { IssueLinkSection } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection';
+import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
+import { PullRequestRepository } from './../../application/repository/PullRequestRepository.js';
+import { PullRequestBody } from './../../domain/pullRequest/pullRequestBody/PullRequestBody.js';
+import { IssueLinkSection } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection.js';
 
 /**
  * プルリクエストのデータストア

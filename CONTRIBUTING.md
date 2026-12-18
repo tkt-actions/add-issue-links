@@ -39,7 +39,7 @@ npm run changeset
 
 ドキュメントのみの変更、CI 設定のみの変更、動作に影響しないリファクタリングなど、リリースを必要としない PR では changeset は不要です。
 
-- **リリースに関係ないパスのみを変更する PR は、ラベルなしで自動的にスキップされます。** `Changeset Check` ワークフローは PR 内で変更されたファイルが `.github/**`・`.changeset/**`・`.husky/**`・`.vscode/**`・`.devcontainer/**`・`.cursor/**`・`readmeImages/**`・`**/*.md`・`.editorconfig`・`.prettierrc`・`.prettierignore`・`.gitmessages`・`.gitignore`・`docker-compose.yml`・`eslint.config.js`・`jest.config.js`・`tsconfig.json` のいずれかにすべて該当する場合、出荷されるコード（`src/**`・`dist/**`・`action.yml`・`package.json`・`package-lock.json` など）が一切変更されていないとみなし、changeset を要求しません。ラベルの付与は不要です。
+- **リリースに関係ないパスのみを変更する PR は、ラベルなしで自動的にスキップされます。** `Changeset Check` ワークフローは PR 内で変更されたファイルが `.github/**`・`.changeset/**`・`.husky/**`・`.vscode/**`・`.devcontainer/**`・`.cursor/**`・`readmeImages/**`・`**/*.md`・`.editorconfig`・`.prettierrc`・`.prettierignore`・`.gitmessages`・`.gitignore`・`docker-compose.yml`・`eslint.config.js`・`jest.config.js`・`tsconfig.json`・`tsconfig.spec.json` のいずれかにすべて該当する場合、出荷されるコード（`src/**`・`dist/**`・`action.yml`・`package.json`・`package-lock.json` など）が一切変更されていないとみなし、changeset を要求しません。ラベルの付与は不要です。
 - 上記の許可リストに含まれないパス（例えば `src/**` の一部だけでも）を 1 つでも変更する場合は、通常どおり changeset が必要です。そのような PR で、それでもリリース不要と判断する場合は `skip-changeset` ラベルを付与してください。
 - `dependabot[bot]` が作成した PR は自動的にスキップされます（`skip-changeset` ラベルは不要です）。
 - 上記のいずれにも該当しない PR で changeset が見つからない場合、`Changeset Check` ワークフローが失敗します。CI のサマリーに対応方法が表示されるので、そちらに従ってください。

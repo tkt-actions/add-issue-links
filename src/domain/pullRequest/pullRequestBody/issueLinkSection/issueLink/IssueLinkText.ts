@@ -1,7 +1,7 @@
-import { Resolve } from './../../../../../domain/resolve/Resolve';
-import { TextMapping } from '../text/Text';
-import { Repository } from './../../../../../domain/repository/Repository';
-import { ResolveWord } from '../resolveWord/ResolveWord';
+import { Resolve } from './../../../../../domain/resolve/Resolve.js';
+import { TextMapping } from '../text/Text.js';
+import { Repository } from './../../../../../domain/repository/Repository.js';
+import { ResolveWord } from '../resolveWord/ResolveWord.js';
 
 export class IssueLink {
   constructor(

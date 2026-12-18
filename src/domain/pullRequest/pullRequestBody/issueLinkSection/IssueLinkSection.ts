@@ -1,6 +1,6 @@
-import { TextMapping } from './text/Text';
-import { IssueLink } from './issueLink/IssueLinkText';
-import { Header } from './header/Header';
+import { TextMapping } from './text/Text.js';
+import { IssueLink } from './issueLink/IssueLinkText.js';
+import { Header } from './header/Header.js';
 
 export class IssueLinkSection {
   constructor(

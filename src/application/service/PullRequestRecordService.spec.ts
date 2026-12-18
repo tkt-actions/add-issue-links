@@ -1,14 +1,24 @@
-import { PullRequestRecordService } from './PullRequestRecordService';
-import { PullRequestRepository } from '../repository/PullRequestRepository';
-import { PullRequest } from '../../domain/pullRequest/PullRequest';
-import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody';
-import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header';
-import { Resolve } from '../../domain/resolve/Resolve';
-import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
-import { Position } from '../../domain/position/Position';
-import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator';
-import * as core from '@actions/core';
-import { Repository } from '../../domain/repository/Repository';
+import { jest } from '@jest/globals';
+import { PullRequestRepository } from '../repository/PullRequestRepository.js';
+import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
+import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody.js';
+import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header.js';
+import { Resolve } from '../../domain/resolve/Resolve.js';
+import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
+import { Position } from '../../domain/position/Position.js';
+import { AssignIssueToPullRequestCreator } from '../../domain/assign/AssignIssueToPullRequestCreator.js';
+import { Repository } from '../../domain/repository/Repository.js';
+
+// ESM のモジュールは名前空間を書き換えられないので、@actions/core のログ出力は読み込む前に差し替える
+const actualCore = await import('@actions/core');
+jest.unstable_mockModule('@actions/core', () => ({
+  ...actualCore,
+  warning: jest.fn(),
+  error: jest.fn(),
+}));
+const core = await import('@actions/core');
+const { PullRequestRecordService } =
+  await import('./PullRequestRecordService.js');
 
 describe('PullRequestRecordService', () => {
   const mockRepository: jest.Mocked<PullRequestRepository> = {
@@ -157,18 +167,8 @@ describe('PullRequestRecordService', () => {
     });
 
     describe('エラーハンドリング', () => {
-      let warningSpy: jest.SpyInstance;
-      let errorSpy: jest.SpyInstance;
-
-      beforeEach(() => {
-        warningSpy = jest.spyOn(core, 'warning').mockImplementation();
-        errorSpy = jest.spyOn(core, 'error').mockImplementation();
-      });
-
-      afterEach(() => {
-        warningSpy.mockRestore();
-        errorSpy.mockRestore();
-      });
+      const warningSpy = jest.mocked(core.warning);
+      const errorSpy = jest.mocked(core.error);
 
       it('アサイン中にエラーが発生した場合 (repository指定なし)、警告ログと警告コメントを出力し、エラーをスローしない', async () => {
         const service = new PullRequestRecordService(mockRepository);

@@ -1,6 +1,6 @@
 import { GitHub } from '@actions/github/lib/utils';
-import { PullRequest } from '../../domain/pullRequest/PullRequest';
-import { IssueLinkSection } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection';
+import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
+import { IssueLinkSection } from './../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection.js';
 
 /**
  * プルリクエストのリポジトリインターフェース

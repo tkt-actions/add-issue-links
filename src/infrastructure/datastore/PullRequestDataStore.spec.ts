@@ -1,18 +1,19 @@
-import { PullRequestDataStore } from './PullRequestDataStore';
-import { PullRequest } from '../../domain/pullRequest/PullRequest';
-import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody';
-import { IssueLinkSection } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection';
-import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header';
-import { IssueLink } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/issueLink/IssueLinkText';
-import { Resolve } from '../../domain/resolve/Resolve';
-import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord';
+import { jest } from '@jest/globals';
+import { PullRequestDataStore } from './PullRequestDataStore.js';
+import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
+import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody.js';
+import { IssueLinkSection } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/IssueLinkSection.js';
+import { Header } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/header/Header.js';
+import { IssueLink } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/issueLink/IssueLinkText.js';
+import { Resolve } from '../../domain/resolve/Resolve.js';
+import { ResolveWord } from '../../domain/pullRequest/pullRequestBody/issueLinkSection/resolveWord/ResolveWord.js';
 
 describe('PullRequestDataStore', () => {
   const mockClient = {
     rest: {
       pulls: {
         update: jest.fn(),
-        get: jest.fn(),
+        get: jest.fn<(params: unknown) => Promise<unknown>>(),
       },
       issues: {
         createComment: jest.fn(),
