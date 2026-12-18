@@ -29,5 +29,19 @@ export default defineConfig(
       '@typescript-eslint/no-namespace': 'off',
     },
   },
+  {
+    // A promise that is neither awaited nor handled lets an API failure escape the
+    // action's error handling, so floating promises are errors.
+    files: ['src/**/*.ts'],
+    languageOptions: {
+      parserOptions: {
+        project: './tsconfig.spec.json',
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'error',
+    },
+  },
   eslintConfigPrettier,
 );
