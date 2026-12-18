@@ -81,6 +81,7 @@ describe('run', () => {
     await run();
 
     expect(core.setFailed).toHaveBeenCalledWith(apiError);
+    expect(issues.addAssignees).not.toHaveBeenCalled();
     expect(core.info).not.toHaveBeenCalledWith(
       expect.stringContaining('Added issue #12'),
     );
