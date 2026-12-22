@@ -1,4 +1,4 @@
-import { jest } from '@jest/globals';
+import { vi } from 'vitest';
 
 const inputs: Record<string, string> = {
   'repo-token': 'token',
@@ -7,24 +7,24 @@ const inputs: Record<string, string> = {
 };
 
 const actualCore = await import('@actions/core');
-jest.unstable_mockModule('@actions/core', () => ({
+vi.doMock('@actions/core', () => ({
   ...actualCore,
-  getInput: jest.fn((name: string) => inputs[name] ?? ''),
-  debug: jest.fn(),
-  info: jest.fn(),
-  warning: jest.fn(),
-  setFailed: jest.fn(),
+  getInput: vi.fn((name: string) => inputs[name] ?? ''),
+  debug: vi.fn(),
+  info: vi.fn(),
+  warning: vi.fn(),
+  setFailed: vi.fn(),
 }));
 
 const pulls = {
-  get: jest.fn<(params: unknown) => Promise<unknown>>(),
-  update: jest.fn<(params: unknown) => Promise<unknown>>(),
+  get: vi.fn<(params: unknown) => Promise<unknown>>(),
+  update: vi.fn<(params: unknown) => Promise<unknown>>(),
 };
 const issues = {
-  createComment: jest.fn<(params: unknown) => Promise<unknown>>(),
-  addAssignees: jest.fn<(params: unknown) => Promise<unknown>>(),
+  createComment: vi.fn<(params: unknown) => Promise<unknown>>(),
+  addAssignees: vi.fn<(params: unknown) => Promise<unknown>>(),
 };
-jest.unstable_mockModule('@actions/github', () => ({
+vi.doMock('@actions/github', () => ({
   context: {
     repo: { owner: 'owner', repo: 'repo' },
     issue: { owner: 'owner', repo: 'repo', number: 1 },
@@ -39,7 +39,7 @@ jest.unstable_mockModule('@actions/github', () => ({
       },
     },
   },
-  getOctokit: jest.fn(() => ({ rest: { pulls, issues } })),
+  getOctokit: vi.fn(() => ({ rest: { pulls, issues } })),
 }));
 
 const core = await import('@actions/core');
@@ -57,7 +57,7 @@ const pullRequestData = {
 
 describe('run', () => {
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
     pulls.get.mockResolvedValue(pullRequestData);
     pulls.update.mockResolvedValue({});
     issues.addAssignees.mockResolvedValue({});

@@ -1,4 +1,4 @@
-import { jest } from '@jest/globals';
+import { vi } from 'vitest';
 import { PullRequestDataStore } from './PullRequestDataStore.js';
 import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
 import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody.js';
@@ -12,12 +12,12 @@ describe('PullRequestDataStore', () => {
   const mockClient = {
     rest: {
       pulls: {
-        update: jest.fn(),
-        get: jest.fn<(params: unknown) => Promise<unknown>>(),
+        update: vi.fn(),
+        get: vi.fn<(params: unknown) => Promise<unknown>>(),
       },
       issues: {
-        createComment: jest.fn(),
-        addAssignees: jest.fn(),
+        createComment: vi.fn(),
+        addAssignees: vi.fn(),
       },
     },
   };
@@ -31,7 +31,7 @@ describe('PullRequestDataStore', () => {
   );
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('update', () => {

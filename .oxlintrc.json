@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["typescript"],
+  "env": { "node": true },
+  "ignorePatterns": ["dist/**", "lib/**", "node_modules/**"],
+  "categories": { "correctness": "error" },
+  "rules": {
+    "typescript/no-explicit-any": "off",
+    "typescript/no-namespace": "off",
+    // テストはモックのメソッドを `expect(repo.update)` の形で参照するので、this の取り違えを見るこの規則は外す
+    "typescript/unbound-method": "off",
+    // await も処理もされない Promise は API の失敗をアクションのエラー処理から漏らすので、エラーにする
+    "typescript/no-floating-promises": "error"
+  }
+}

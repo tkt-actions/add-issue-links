@@ -58,7 +58,7 @@ describe('PullRequestBody', () => {
       );
     });
   });
-  describe('Repository option', () => {
+  it('Repository option', () => {
     const pullRequestBody = new PullRequestBody('description');
     pullRequestBody.addRelatedIssueSection(
       new IssueLinkSection(
@@ -78,7 +78,7 @@ describe('PullRequestBody', () => {
       `description\n\n# Related Issue\n\n- owner/sample#12`,
     );
   });
-  describe('Header option', () => {
+  it('Header option', () => {
     const pullRequestBody = new PullRequestBody('description');
     pullRequestBody.addRelatedIssueSection(
       new IssueLinkSection(

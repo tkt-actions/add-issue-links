@@ -12,7 +12,7 @@
     "esModuleInterop": true,
     "strictNullChecks": true,
     "skipLibCheck": true,
-    "types": ["node", "jest"],
+    "types": ["node", "vitest/globals"],
     "target": "es2019",
     "sourceMap": true,
     "outDir": "./lib",
