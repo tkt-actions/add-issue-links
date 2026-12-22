@@ -1,15 +1,29 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript"],
+  "plugins": ["typescript", "unicorn", "oxc"],
   "env": { "node": true },
   "ignorePatterns": ["dist/**", "lib/**", "node_modules/**"],
   "categories": { "correctness": "error" },
   "rules": {
-    "typescript/no-explicit-any": "off",
-    "typescript/no-namespace": "off",
-    // テストはモックのメソッドを `expect(repo.update)` の形で参照するので、this の取り違えを見るこの規則は外す
-    "typescript/unbound-method": "off",
+    // correctness に入っていないが、typescript-eslint の recommended と ESLint の recommended で有効だったもの
+    "typescript/ban-ts-comment": "error",
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unnecessary-type-constraint": "error",
+    "typescript/no-unsafe-function-type": "error",
+    "no-array-constructor": "error",
+    "prefer-const": "error",
+    "no-var": "error",
+    "prefer-rest-params": "error",
+    "prefer-spread": "error",
     // await も処理もされない Promise は API の失敗をアクションのエラー処理から漏らすので、エラーにする
     "typescript/no-floating-promises": "error"
-  }
+  },
+  "overrides": [
+    {
+      // テストはモックのメソッドを `expect(repo.update)` の形で参照するので、this の取り違えを見るこの規則を外す
+      "files": ["**/*.spec.ts"],
+      "rules": { "typescript/unbound-method": "off" }
+    }
+  ]
 }
