@@ -1,4 +1,4 @@
-import { jest } from '@jest/globals';
+import { vi, type Mocked } from 'vitest';
 import { PullRequestRepository } from '../repository/PullRequestRepository.js';
 import { PullRequest } from '../../domain/pullRequest/PullRequest.js';
 import { PullRequestBody } from '../../domain/pullRequest/pullRequestBody/PullRequestBody.js';
@@ -11,22 +11,22 @@ import { Repository } from '../../domain/repository/Repository.js';
 
 // ESM のモジュールは名前空間を書き換えられないので、@actions/core のログ出力は読み込む前に差し替える
 const actualCore = await import('@actions/core');
-jest.unstable_mockModule('@actions/core', () => ({
+vi.doMock('@actions/core', () => ({
   ...actualCore,
-  warning: jest.fn(),
-  error: jest.fn(),
+  warning: vi.fn(),
+  error: vi.fn(),
 }));
 const core = await import('@actions/core');
 const { PullRequestRecordService } =
   await import('./PullRequestRecordService.js');
 
 describe('PullRequestRecordService', () => {
-  const mockRepository: jest.Mocked<PullRequestRepository> = {
-    update: jest.fn(),
-    get: jest.fn(),
-    createComment: jest.fn(),
-    assignIssueToUser: jest.fn(),
-    createPlainTextComment: jest.fn(),
+  const mockRepository: Mocked<PullRequestRepository> = {
+    update: vi.fn(),
+    get: vi.fn(),
+    createComment: vi.fn(),
+    assignIssueToUser: vi.fn(),
+    createPlainTextComment: vi.fn(),
   };
 
   const otherRepository = new Repository('other-owner', 'other-repo');
@@ -40,7 +40,7 @@ describe('PullRequestRecordService', () => {
   );
 
   beforeEach(() => {
-    jest.clearAllMocks();
+    vi.clearAllMocks();
   });
 
   describe('addRelatedIssueNumberAsComment', () => {
@@ -167,8 +167,8 @@ describe('PullRequestRecordService', () => {
     });
 
     describe('エラーハンドリング', () => {
-      const warningSpy = jest.mocked(core.warning);
-      const errorSpy = jest.mocked(core.error);
+      const warningSpy = vi.mocked(core.warning);
+      const errorSpy = vi.mocked(core.error);
 
       it('アサイン中にエラーが発生した場合 (repository指定なし)、警告ログと警告コメントを出力し、エラーをスローしない', async () => {
         const service = new PullRequestRecordService(mockRepository);

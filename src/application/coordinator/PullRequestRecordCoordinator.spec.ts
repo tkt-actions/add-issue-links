@@ -1,4 +1,4 @@
-import { jest } from '@jest/globals';
+import { vi } from 'vitest';
 import { PullRequestRecordCoordinator } from './PullRequestRecordCoordinator.js';
 import { PullRequestRecordService } from '../service/PullRequestRecordService.js';
 import { PullRequestQueryService } from '../service/PullRequestQueryService.js';
@@ -16,21 +16,21 @@ import { Repository } from '../../domain/repository/Repository.js';
 
 describe('PullRequestRecordCoordinator', () => {
   const mockRepository: PullRequestRepository = {
-    update: jest.fn<PullRequestRepository['update']>(),
-    get: jest.fn<PullRequestRepository['get']>(),
-    createComment: jest.fn<PullRequestRepository['createComment']>(),
-    assignIssueToUser: jest.fn<PullRequestRepository['assignIssueToUser']>(),
+    update: vi.fn<PullRequestRepository['update']>(),
+    get: vi.fn<PullRequestRepository['get']>(),
+    createComment: vi.fn<PullRequestRepository['createComment']>(),
+    assignIssueToUser: vi.fn<PullRequestRepository['assignIssueToUser']>(),
     createPlainTextComment:
-      jest.fn<PullRequestRepository['createPlainTextComment']>(),
+      vi.fn<PullRequestRepository['createPlainTextComment']>(),
   };
 
   const mockRecordService = new PullRequestRecordService(mockRepository);
-  jest.spyOn(mockRecordService, 'addRelatedIssueNumberAsComment');
-  jest.spyOn(mockRecordService, 'addRelatedIssueNumberToBody');
-  jest.spyOn(mockRecordService, 'assignIssueToPullRequestCreator');
+  vi.spyOn(mockRecordService, 'addRelatedIssueNumberAsComment');
+  vi.spyOn(mockRecordService, 'addRelatedIssueNumberToBody');
+  vi.spyOn(mockRecordService, 'assignIssueToPullRequestCreator');
 
   const mockQueryService = new PullRequestQueryService(mockRepository);
-  jest.spyOn(mockQueryService, 'findOne');
+  vi.spyOn(mockQueryService, 'findOne');
 
   const otherRepository = new Repository('other-owner', 'other-repo');
 
@@ -60,8 +60,8 @@ describe('PullRequestRecordCoordinator', () => {
   } as unknown as Context;
 
   beforeEach(() => {
-    jest.clearAllMocks();
-    jest.mocked(mockQueryService.findOne).mockResolvedValue(pullRequest);
+    vi.clearAllMocks();
+    vi.mocked(mockQueryService.findOne).mockResolvedValue(pullRequest);
   });
 
   describe('addIssueLink', () => {
