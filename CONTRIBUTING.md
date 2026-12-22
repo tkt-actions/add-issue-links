@@ -47,7 +47,7 @@ npm run changeset
 ## リリースフロー
 
 1. changeset を含む PR が `main` にマージされます。
-2. `main` への push をトリガーに [changesets/action](https://github.com/changesets/action) が動作し、未リリースの changeset があれば `chore(release): version packages` という Pull Request を自動的に作成・更新します。この PR には `package.json` のバージョン更新、`CHANGELOG.md` の更新、`.changeset/*.md` の削除に加えて、**`npm run build` による `dist/` の再ビルド**が含まれます（`changeset:version` スクリプトが `changeset version && npm run build` を実行するため）。差分が出ればそのまま同じコミットに含まれるので、この PR をマージした時点で `dist/` は常に最新の状態になっています。
+2. `main` への push をトリガーに [changesets/action](https://github.com/changesets/action) が動作し、未リリースの changeset があれば `chore(release): version packages` という Pull Request を自動的に作成・更新します。この PR には `package.json` と `package-lock.json` のバージョン更新、`CHANGELOG.md` の更新、`.changeset/*.md` の削除に加えて、**`npm run build` による `dist/` の再ビルド**が含まれます（`changeset:version` スクリプトが `changeset version && npm install --package-lock-only && npm run build` を実行するため）。差分が出ればそのまま同じコミットに含まれるので、この PR をマージした時点で `dist/` は常に最新の状態になっています。
 3. この自動生成 PR をレビューし、`main` にマージします。
 4. マージにより再度リリースワークフローが実行され、以下が自動的に行われます。
    - `vX.Y.Z` タグの作成
@@ -60,7 +60,7 @@ npm run changeset
 
 - リポジトリに `skip-changeset` ラベルを作成しておいてください（まだ存在しない場合、PR への付与ができません）。
 - `Changeset Check` ワークフローのジョブ名（`Changeset Check`）を `main` ブランチのブランチ保護ルールで required status check に設定できます。
-- 注意: `GITHUB_TOKEN` によって作成された Pull Request（自動生成される `chore(release): version packages` PR）は、既定では他のワークフローをトリガーしません。そのため `Changeset Check` はこの自動リリース PR 上では実行されず、required status check に設定していると、この PR がいつまでも green にならず自動マージできない状態になります。対処法は次のいずれかです。
-  - 管理者権限（admin merge）でこの PR をマージする。
-  - リポジトリに `RELEASE_PAT`（`contents: write` / `pull-requests: write` などの権限を持つ Personal Access Token）を Secret として追加する。ワークフローは `secrets.RELEASE_PAT || secrets.GITHUB_TOKEN` を使うようにすでに実装されているため、Secret を追加するだけで自動的に有効になり、ワークフロー側の変更は不要です。
+- 注意: 自動生成される `chore(release): version packages` PR は `GITHUB_TOKEN` で作成・更新されます。`GITHUB_TOKEN` による PR の `opened`・`synchronize`・`reopened` はワークフローを起動しますが、GitHub がその実行を承認待ちにすることがあります。その場合は PR に「Approve workflows to run」が表示されるので、書き込み権限のあるメンバーが押すと `Test` などが実行されます（[GitHub Docs](https://docs.github.com/en/actions/concepts/security/github_token)）。`GITHUB_TOKEN` による push は `push` のワークフローを起動しないため、`Test` は PR の `synchronize` で最新のコミットを検査します。`Changeset Check` はこの PR では changeset を求めずに成功します。
+  - チェックが通らないまま急いで出したい場合は、管理者権限（admin merge）でこの PR をマージできます。
+  - 承認の操作を省きたい場合は、リポジトリに `RELEASE_PAT`（`contents: write` / `pull-requests: write` などの権限を持つ Personal Access Token）を Secret として追加します。ワークフローは `secrets.RELEASE_PAT || secrets.GITHUB_TOKEN` を使うようにすでに実装されているため、Secret を追加するだけで自動的に有効になり、ワークフロー側の変更は不要です。
 - リリースジョブは `main` ブランチ自体には（タグ以外）一切 push しないため、`main` のブランチ保護ルールに bypass 設定を追加する必要はありません。`dist/` の鮮度は、リリース PR 作成時に `changeset:version` が実行する `npm run build` によって PR マージ前に担保されています。

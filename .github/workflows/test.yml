@@ -1,8 +1,14 @@
 name: Test
 on:
   push:
+    branches: [main]
+  # synchronize and reopened test every new head of a pull request, including
+  # commits that workflows push with GITHUB_TOKEN (the release PR and
+  # `bot: build`), which never start `push` runs. Branches are tested through
+  # their pull request rather than `push`, so a pull request's commit is not
+  # tested twice.
   pull_request:
-    types: [opened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 jobs:
   test:
