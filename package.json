@@ -4,6 +4,13 @@
   "description": "A GitHub Action for adding an issue reference to a pull request.",
   "main": "lib/main.js",
   "type": "module",
+  "devEngines": {
+    "packageManager": {
+      "name": "npm",
+      "version": ">=11.10.0",
+      "onFail": "error"
+    }
+  },
   "scripts": {
     "build": "tsc && ncc build -m -s --license LICENSE",
     "format": "prettier --write \"{src,test}/**/{*.ts,*.tsx,*.js,*.jsx}\"",
