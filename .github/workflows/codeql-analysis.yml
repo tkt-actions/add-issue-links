@@ -14,10 +14,10 @@ name: "CodeQL"
 
 on:
   push:
-    branches: [ master, develop ]
+    branches: [ main ]
   pull_request:
     # The branches below must be a subset of the branches above
-    branches: [ master ]
+    branches: [ main ]
   schedule:
     - cron: '45 13 * * 4'
 
@@ -25,6 +25,11 @@ jobs:
   analyze:
     name: Analyze
     runs-on: ubuntu-latest
+    # The repository's default token is read-only, and `analyze` fails when it
+    # cannot upload its results.
+    permissions:
+      contents: read
+      security-events: write
 
     strategy:
       fail-fast: false

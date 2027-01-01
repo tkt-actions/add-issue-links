@@ -12,6 +12,14 @@ updates:
     # The same wait as min-release-age in .npmrc. Security updates do not wait.
     cooldown:
       default-days: 3
+    # The action runs on the Node that GitHub's runner provides (`runs.using` in
+    # action.yml), which goes up to Node 24. Types for a newer Node would let
+    # code pass that fails there. Remove this once runners support Node 26 and
+    # `runs.using` moves to it.
+    # `update-types` limits version updates only; security updates still come.
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     assignees:
       - "tktcorporation"
     commit-message:
